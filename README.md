@@ -70,14 +70,28 @@ Replace placeholders locally; do not commit real host credentials or network ide
 - [Security, evidence and sanitisation](docs/security-and-evidence.md)
 - [Network architecture](diagrams/architecture.md)
 
-## Next improvements
+## Project 02 — Security hardening
 
-- [ ] Configure SSH public-key authentication
-- [ ] Verify key-based access before disabling SSH passwords
-- [ ] Apply a tested firewall policy
-- [ ] Set a DHCP reservation or predictable address
-- [ ] Create VM snapshots and restore tests
-- [ ] Add logs, monitoring and baseline hardening
+The initial server deployment was followed by a second documented home lab project covering recovery snapshot registration, UFW firewall configuration, SSH key-only authentication, and security log review.
+
+- **[Read Project 02: Ubuntu Server Security Hardening](security-hardening/README.md)**
+- [Evidence index and public-sharing guidance](security-hardening/EVIDENCE.md)
+
+### Verified hardening milestones
+
+- [x] Register a VM snapshot in libvirt (restore not tested)
+- [x] Enable and verify UFW firewall while preserving SSH access
+- [x] Generate and install an Ed25519 public SSH key
+- [x] Verify public-key-only login
+- [x] Disable password-based SSH and verify rejection
+- [x] Review SSH authentication logs
+
+### Future improvements
+
+- [ ] Test VM snapshot restoration and make an independent backup
+- [ ] Back up the private SSH key securely
+- [ ] Add continuous monitoring and examine automatic security updates
+- [ ] Set a predictable DHCP reservation or guest address
 
 ## Scope
 
