@@ -1,100 +1,59 @@
-# Linux Server Deployment & Remote Administration
+# Linux Server Home Lab — Cybersecurity Portfolio
 
-**Personal cybersecurity / IT infrastructure home lab** | **December 2026**
+**Fedora Linux · QEMU/KVM · Ubuntu Server**  
+Hands-on Linux administration, virtualisation, networking and server security.
 
-## Overview
+This repository contains two separate, sequential home lab projects. Each project has its own README, implementation documentation, and verification evidence.
 
-Deployed an Ubuntu Server 26.04.1 LTS virtual machine on a Fedora Linux laptop using Virtual Machine Manager and QEMU/KVM. Configured virtual storage and networking, applied software updates, enabled OpenSSH, and successfully connected to the server from the host operating system.
+## Projects
 
-This is a personal learning project demonstrating foundational Linux, networking, virtualisation, and system administration skills.
+| Project | Focus | Key results | Documentation |
+|---|---|---|---|
+| **01 — Linux Server Deployment & Remote Administration** | Build and administer a Linux virtual machine | Ubuntu Server installation, 30 GB/LVM storage, package updates, active OpenSSH service, successful Fedora → Ubuntu SSH session | **[Open Project 01](server-deployment/README.md)** |
+| **02 — Ubuntu Server Security Hardening** | Protect and verify remote access | Registered recovery snapshot, UFW default-deny inbound, Ed25519 public-key SSH, password-only login blocked, SSH log review | **[Open Project 02](security-hardening/README.md)** |
 
-## Architecture
+## Lab architecture
 
 ```mermaid
 flowchart TD
-  H["Dell laptop<br/>Fedora Linux host<br/>SSH client"]
-  V["QEMU/KVM via Virtual Machine Manager<br/>Isolated virtual network"]
-  G["Ubuntu Server guest<br/>LVM-backed virtual disk<br/>OpenSSH server"]
-  H --> V
-  V -->|"SSH over TCP 22"| G
+  H["Dell laptop<br/>Fedora Linux host"]
+  V["Virtual Machine Manager + QEMU/KVM<br/>Private virtual network"]
+  U["Ubuntu Server 26.04.1 LTS"]
+  H --> V --> U
+  H -. "SSH / TCP 22" .-> U
+  U --- A["Project 01: Install, update, remote administration"]
+  U --- B["Project 02: Firewall, SSH keys, logs"]
 ```
 
-[Detailed architecture](diagrams/architecture.md)
+## Repository structure
 
-## Technology
-
-| Area | Technology |
-|---|---|
-| Host operating system | Fedora Linux |
-| Virtualisation | QEMU/KVM, Virtual Machine Manager |
-| Guest operating system | Ubuntu Server 26.04.1 LTS |
-| Virtual disk | 30 GB |
-| Storage | ext4, LVM |
-| Package management | APT |
-| Remote access | OpenSSH |
-| Networking | Private virtual network (address redacted) |
-
-## Implementation and results
-
-1. Created an Ubuntu virtual machine using a Server ISO. The OS selection profile in Virtual Machine Manager was a compatible earlier Ubuntu version; the installed guest reported Ubuntu Server 26.04.1 LTS.
-2. Selected guided storage on a virtual disk, created ext4 filesystem partitions, and enabled LVM.
-3. Configured a local administrator account and hostname, then verified package repository connectivity.
-4. Updated packages through APT.
-5. Installed OpenSSH and confirmed the service was **active (running)**, listening on TCP port 22.
-6. Connected from the Fedora host to the Ubuntu guest by SSH and confirmed the guest's welcome banner and interactive shell.
-7. Documented the first connection attempt closing unexpectedly; a retry succeeded. No unsupported root cause is claimed.
-
-## Verification
-
-- APT update/upgrade output observed, with a later login banner reporting zero immediately available updates.
-- `ssh.service` showed **active (running)**.
-- An SSH login from Fedora reached the Ubuntu guest and opened an interactive shell.
-
-These results were captured during the project. **Hostnames, account names, private IP addresses, fingerprints, and authentication prompts are intentionally omitted from public documentation.**
-
-## Example commands (sanitised)
-
-```bash
-sudo apt update
-sudo apt upgrade -y
-sudo systemctl status ssh
-hostname -I
-ssh <VM_USER>@<VM_PRIVATE_IP>
+```text
+linux-server-home-lab/
+├── README.md                        # Portfolio landing page
+├── server-deployment/               # Project 01
+│   ├── README.md
+│   ├── docs/
+│   │   ├── implementation.md
+│   │   └── security-and-evidence.md
+│   └── diagrams/
+│       └── architecture.md
+└── security-hardening/              # Project 02
+    ├── README.md
+    └── EVIDENCE.md
 ```
 
-Replace placeholders locally; do not commit real host credentials or network identifiers.
+## Learning progression
 
-## Documentation
+**Project 01 — Deploy:** Create a Linux VM and prove remote administration works.
 
-- [Implementation and troubleshooting](docs/implementation.md)
-- [Security, evidence and sanitisation](docs/security-and-evidence.md)
-- [Network architecture](diagrams/architecture.md)
+**Project 02 — Secure:** Establish recoverability, enable restrictive inbound firewall rules, migrate to key-based SSH, block password-only SSH, and review authentication logs.
 
-## Project 02 — Security hardening
+## Evidence and publication safeguards
 
-The initial server deployment was followed by a second documented home lab project covering recovery snapshot registration, UFW firewall configuration, SSH key-only authentication, and security log review.
+Public project documents use placeholders such as `<VM_USER>` and `<VM_PRIVATE_IP>` instead of real credentials and network identifiers. Original terminal screenshots containing account names, addresses, key fingerprints or authentication information must not be uploaded unredacted. The illustrated evidence for Project 02 is linked from its README, subject to the Google Doc owner's sharing permissions.
 
-- **[Read Project 02: Ubuntu Server Security Hardening](security-hardening/README.md)**
-- [Evidence index and public-sharing guidance](security-hardening/EVIDENCE.md)
+## Scope and next steps
 
-### Verified hardening milestones
+These are **personal training projects**, not production deployments. Snapshot registration was verified but restoration has not been tested. Future improvements include offline encrypted key backup, testing disaster recovery, automatic security-update review, and more detailed security monitoring.
 
-- [x] Register a VM snapshot in libvirt (restore not tested)
-- [x] Enable and verify UFW firewall while preserving SSH access
-- [x] Generate and install an Ed25519 public SSH key
-- [x] Verify public-key-only login
-- [x] Disable password-based SSH and verify rejection
-- [x] Review SSH authentication logs
-
-### Future improvements
-
-- [ ] Test VM snapshot restoration and make an independent backup
-- [ ] Back up the private SSH key securely
-- [ ] Add continuous monitoring and examine automatic security updates
-- [ ] Set a predictable DHCP reservation or guest address
-
-## Scope
-
-This repository documents a **personal lab**, not production operation or employment experience. Proposed hardening tasks are not presented as completed.
-
-> **Public-safe version:** Sensitive identifiers, passwords, secrets, tokens, private-key material, and SSH host fingerprints have been excluded from the published text. Original terminal screenshots should only be added after redaction.
+[Project 01 documentation](server-deployment/README.md) · [Project 02 documentation](security-hardening/README.md)
